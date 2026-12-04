@@ -17,7 +17,7 @@ virtualization, team tools, the Kubernetes cluster and dev environments for each
 - One self-hosted platform for the whole development team: tasks, docs, code, CI/CD, files, secrets and storage.
 - A separate set of dev and test VMs for every client project, emulating that client's production.
 - A Kubernetes cluster for staging client apps, with per-project access for developers.
-- The lab survived regular blackouts caused by Russian strikes on the power grid: the server and network ran on a UPS, and the server was shut down and started again safely.
+- The lab survived regular blackouts caused by Russian strikes on the power grid: during the day the UPS carried the server and network until the office generators started; at night the server was shut down and started again safely.
 - Safe server power-on and shutdown, plus network, power and alarm state, in one Home Assistant menu.
 - Every project had its own Discord channel with deploy results, errors and service status, so the team saw problems without opening any dashboard.
 
@@ -26,11 +26,12 @@ virtualization, team tools, the Kubernetes cluster and dev environments for each
 ### Office: network, power and security
 
 - **MikroTik** is the router and firewall: internet uplink, NAT, and an **OpenVPN** server for developers working remotely. All access to the lab goes through it.
-- An **EcoFlow DELTA 2** power station works as the UPS for the server and network gear, so blackouts did not stop the team.
+- An **EcoFlow DELTA 2** power station works as the UPS for the server and network gear. During the day its job was to hold the load until the office generators started, so a blackout did not interrupt the team.
 - An **Ajax** alarm with door and motion sensors protects the office and the server.
 - **Home Assistant** had two jobs:
   - **power the server on and off correctly** through the Huawei **iBMC** (the built-in management controller with KVM),
-    so the server was shut down gracefully and started again, around blackouts: before the battery ran out and after power came back;
+    so the server was shut down gracefully and started again. At night, when power went out on schedule or in an emergency,
+    the server was shut down; it came back either remotely or automatically when power returned;
   - **one convenient menu for the office systems**: internet status from MikroTik, battery level and load from EcoFlow,
     alarm state from Ajax and server health. One screen answers "is everything OK in the office?".
 
@@ -74,7 +75,7 @@ virtualization, team tools, the Kubernetes cluster and dev environments for each
 
 - **One physical server.** ESXi on a single host was cheap and simple, but the server was a single point of failure.
   I would add a second host (or a small cluster) and keep critical VMs replicated.
-- **A power station as a UPS.** The EcoFlow kept the office running, and Home Assistant handled server power through iBMC.
+- **A power station as a UPS.** The EcoFlow bridged the gap until the generators started, and Home Assistant handled night shutdowns through iBMC.
   A rack UPS with NUT support would add a second, standard path for graceful shutdown that does not depend on Home Assistant.
 - **OpenVPN.** It worked, but every developer needed a profile and certificate. Today I would use WireGuard or an identity-aware access proxy with SSO.
 - **Old Jira and Confluence.** The Server editions reached end of support. Today I would move to Cloud or a self-hosted alternative.

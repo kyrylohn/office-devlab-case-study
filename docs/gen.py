@@ -142,7 +142,7 @@ for i, (c, l) in enumerate([(ACC["pub"], "network"), (ACC["adm"], "team access")
 # Office column
 text(40, 128, "OFFICE", 13, SUB, 700)
 node(40, 150, 260, 96, "mikrotik", "MikroTik", "internet · firewall · NAT", "OpenVPN for remote devs", accent=ACC["pub"])
-gnode(40, 262, 260, 96, "battery", "EcoFlow DELTA 2", "UPS for the server", "and network gear", accent=ACC["exp"])
+gnode(40, 262, 260, 96, "battery", "EcoFlow DELTA 2", "UPS for server and network", "until generators start", accent=ACC["exp"])
 gnode(40, 374, 260, 96, "shield", "Ajax", "office alarm", "door and motion sensors", accent=ACC["exp"])
 node(40, 486, 260, 96, "home-assistant", "Home Assistant", "server power on/off (iBMC)", "one menu for office systems", accent=ACC["obs"])
 client(40, 640, "laptop", "Developers", "LAN or OpenVPN", ACC["adm"])

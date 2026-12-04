@@ -10,8 +10,8 @@ A Huawei rack server with VMware ESXi hosted Jira, Confluence, GitLab CE (CI/CD 
 a Kubernetes cluster (developer access through Lens with per-project RBAC, Grafana dashboards),
 HashiCorp Vault, MinIO and Portainer, plus a separate set of dev and test VMs for every client project.
 Each project had its own Discord channel with deploy results, errors and status from GitLab CI/CD, GitLab integrations and Uptime Kuma.
-MikroTik handled internet, firewall and OpenVPN for remote developers; an EcoFlow DELTA 2 kept the server and network running through blackouts caused by Russian strikes on the power grid;
-an Ajax alarm protected the office. Home Assistant powered the server on and off safely through its iBMC and combined the office systems in one menu.
+MikroTik handled internet, firewall and OpenVPN for remote developers; during blackouts caused by Russian strikes on the power grid, an EcoFlow DELTA 2 held the server and network until the generators started;
+an Ajax alarm protected the office. At night Home Assistant shut the server down safely through its iBMC and brought it back remotely or when power returned. It also combined the office systems in one menu.
 Tested projects were then handed over as turnkey production on AWS, Azure or GCP (Terraform, Helm, Argo CD).
 Write-up and architecture: github.com/kyrylohn/office-devlab-case-study
 
@@ -21,6 +21,6 @@ Write-up and architecture: github.com/kyrylohn/office-devlab-case-study
 кластер Kubernetes (доступ розробників через Lens з RBAC по проєктах, дашборди Grafana),
 HashiCorp Vault, MinIO і Portainer, а також окремі dev- і test-VM під кожен клієнтський проєкт.
 Для кожного проєкту — окремий канал у Discord з результатами деплоїв, помилками й статусами з GitLab CI/CD, інтеграцій GitLab і Uptime Kuma.
-MikroTik відповідав за інтернет, firewall і OpenVPN для віддалених розробників; EcoFlow DELTA 2 тримав сервер і мережу під час відключень світла через російські удари по енергосистемі;
-Ajax охороняв офіс. Home Assistant коректно вмикав і вимикав сервер через iBMC і зводив системи офісу в одне зручне меню.
+MikroTik відповідав за інтернет, firewall і OpenVPN для віддалених розробників; під час відключень через російські удари по енергосистемі EcoFlow DELTA 2 тримав сервер і мережу до запуску генераторів;
+Ajax охороняв офіс. Вночі Home Assistant коректно вимикав сервер через iBMC і вмикав його віддалено або з подачею живлення; також він зводив системи офісу в одне зручне меню.
 Після тестування проєкти передавались «під ключ» у продакшн на AWS, Azure або GCP (Terraform, Helm, Argo CD).
