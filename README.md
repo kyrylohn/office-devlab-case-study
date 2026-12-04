@@ -3,10 +3,11 @@
 <p align="center"><img src="docs/architecture.png" alt="Architecture: a MikroTik router, an EcoFlow DELTA 2 as UPS and an Ajax alarm in the office, combined in one Home Assistant menu that also powers the server on and off through iBMC; developers connect over OpenVPN on the MikroTik; a Huawei rack server running VMware ESXi with Jira, Confluence, GitLab CE, Nextcloud, a Kubernetes cluster, Portainer, Vault, MinIO, Grafana, Uptime Kuma, Lens access and per-project dev VMs; deploy results, errors and status go to a Discord channel per project outside the server; client production handed over on AWS, Azure or GCP" width="100%"></p>
 
 A sanitized write-up of the on-prem infrastructure I built and ran in the office of an outsourcing
-software company with fintech and blockchain clients (Sep 2023 – Jul 2024). I was the only DevOps
+software company with fintech and blockchain clients in Ukraine (Sep 2023 – Jul 2024). I was the only DevOps
 engineer in the company. Many client projects came and went, but this lab was the one project that
 ran for my whole time there: every client project was developed and tested on it before going to production.
-Names, hostnames and addresses are removed.
+This was during Russia's full-scale war against Ukraine: Russian strikes on power plants caused scheduled and
+emergency blackouts, so the lab had to survive regular power cuts. Names, hostnames and addresses are removed.
 
 **My role:** designed and built the lab from bare hardware, then ran it: network, power, security,
 virtualization, team tools, the Kubernetes cluster and dev environments for each client project.
@@ -16,7 +17,7 @@ virtualization, team tools, the Kubernetes cluster and dev environments for each
 - One self-hosted platform for the whole development team: tasks, docs, code, CI/CD, files, secrets and storage.
 - A separate set of dev and test VMs for every client project, emulating that client's production.
 - A Kubernetes cluster for staging client apps, with per-project access for developers.
-- The office kept working through power outages: the server and network ran on a UPS.
+- The lab survived regular blackouts caused by Russian strikes on the power grid: the server and network ran on a UPS, and the server was shut down and started again safely.
 - Safe server power-on and shutdown, plus network, power and alarm state, in one Home Assistant menu.
 - Every project had its own Discord channel with deploy results, errors and service status, so the team saw problems without opening any dashboard.
 
@@ -25,11 +26,11 @@ virtualization, team tools, the Kubernetes cluster and dev environments for each
 ### Office: network, power and security
 
 - **MikroTik** is the router and firewall: internet uplink, NAT, and an **OpenVPN** server for developers working remotely. All access to the lab goes through it.
-- An **EcoFlow DELTA 2** power station works as the UPS for the server and network gear, so short and scheduled outages did not stop the team.
+- An **EcoFlow DELTA 2** power station works as the UPS for the server and network gear, so blackouts did not stop the team.
 - An **Ajax** alarm with door and motion sensors protects the office and the server.
 - **Home Assistant** had two jobs:
   - **power the server on and off correctly** through the Huawei **iBMC** (the built-in management controller with KVM),
-    so the server was shut down gracefully and started again, for example around power outages;
+    so the server was shut down gracefully and started again, around blackouts: before the battery ran out and after power came back;
   - **one convenient menu for the office systems**: internet status from MikroTik, battery level and load from EcoFlow,
     alarm state from Ajax and server health. One screen answers "is everything OK in the office?".
 
