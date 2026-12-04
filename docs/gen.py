@@ -164,13 +164,11 @@ node(c[0], 342, nw, nh, "kubernetes", "Kubernetes cluster", "multi-node, on VMs"
 node(c[1], 342, nw, nh, "portainer", "Portainer + Docker", "quick test containers", accent=LINE)
 node(c[2], 342, nw, nh, "hashicorp-vault", "Vault", "secrets for CI", "and environments", accent=LINE)
 node(c[3], 342, nw, nh, "minio", "MinIO", "S3: artifacts,", "backups, test data", accent=LINE)
-text(c[0], 472, "ACCESS & OBSERVABILITY", 12.5, ACC["obs"], 700)
+text(c[0], 472, "ACCESS, MONITORING & ALERTS", 12.5, ACC["obs"], 700)
 node(c[0], 484, nw, nh, "kubernetes", "Lens", "cluster access for devs", "RBAC per project", accent=ACC["adm"])
 node(c[1], 484, nw, nh, "grafana", "Grafana", "cluster and VM", "dashboards", accent=ACC["obs"])
-for i, l in enumerate(["Developers reach the cluster through Lens with",
-                       "per-project RBAC, and GitLab CI deploys to it.",
-                       "Server and UPS state also show up in Home Assistant."]):
-    text(c[2], 512 + i * 22, l, 14, SUB)
+node(c[2], 484, nw, nh, "uptime-kuma", "Uptime Kuma", "uptime checks for", "services and dev stands", accent=ACC["obs"])
+node(c[3], 484, nw, nh, "discord", "Discord", "a channel per project:", "deploys · errors · status", accent=ACC["obs"])
 text(c[0], 614, "PER-PROJECT DEV VMs", 12.5, ACC["int"], 700)
 for i, (t, s) in enumerate([("Project A", "dev + test VMs"), ("Project B", "dev + test VMs"),
                             ("Project C", "dev + test VMs"), ("…", "one set per client")]):
@@ -180,6 +178,10 @@ text(c[0], 770, "One long-running project for the whole job: the lab grew with e
 # Flows
 arrow("M300 198 H326", ACC["pub"])
 arrow("M260 686 H300 Q312 686 312 674 V222 Q312 210 324 210 H326", ACC["adm"])
+
+# Alerts to Discord: GitLab CI (deploy results) and Uptime Kuma (status)
+a(f'<path d="M1222 236 H1229 V512 H1234" fill="none" stroke="{ACC["obs"]}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m-{ACC["obs"][1:]})"/>')
+a(f'<path d="M1222 556 H1234" fill="none" stroke="{ACC["obs"]}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m-{ACC["obs"][1:]})"/>')
 
 # Home Assistant reads power, alarm and network state
 a(f'<path d="M40 310 H26 Q18 310 18 322 V522 Q18 534 30 534 H36" fill="none" stroke="{ACC["obs"]}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m-{ACC["obs"][1:]})"/>')

@@ -2,13 +2,14 @@
 
 **Name:** Office Dev Lab: self-hosted infrastructure for an outsourcing company
 **Dates:** Sep 2023 – Jul 2024 (Custom Solutions)
-**Skills:** VMware ESXi · Kubernetes · GitLab CI/CD · HashiCorp Vault · MinIO · Grafana · MikroTik · Home Assistant · Docker · Portainer
+**Skills:** VMware ESXi · Uptime Kuma · Discord · Kubernetes · GitLab CI/CD · HashiCorp Vault · MinIO · Grafana · MikroTik · Home Assistant · Docker · Portainer
 
 **Description (EN):**
 Designed, built and ran the on-prem dev platform in the company office, from bare hardware to team services.
 A Huawei rack server with VMware ESXi hosted Jira, Confluence, GitLab CE (CI/CD per project), Nextcloud,
 a Kubernetes cluster (developer access through Lens with per-project RBAC, Grafana dashboards),
 HashiCorp Vault, MinIO and Portainer, plus a separate set of dev and test VMs for every client project.
+Each project had its own Discord channel with deploy results, errors and status from GitLab CI/CD, GitLab integrations and Uptime Kuma.
 MikroTik handled internet, firewall and VPN; an EcoFlow DELTA 2 kept the server and network running through outages;
 an Ajax alarm protected the office. One Home Assistant panel showed network, power, security and server state.
 Tested projects were then handed over as turnkey production on AWS, Azure or GCP (Terraform, Helm, Argo CD).
@@ -19,6 +20,7 @@ Write-up and architecture: github.com/kyrylohn/office-devlab-case-study
 На сервері Huawei з VMware ESXi працювали Jira, Confluence, GitLab CE (CI/CD для кожного проєкту), Nextcloud,
 кластер Kubernetes (доступ розробників через Lens з RBAC по проєктах, дашборди Grafana),
 HashiCorp Vault, MinIO і Portainer, а також окремі dev- і test-VM під кожен клієнтський проєкт.
+Для кожного проєкту — окремий канал у Discord з результатами деплоїв, помилками й статусами з GitLab CI/CD, інтеграцій GitLab і Uptime Kuma.
 MikroTik відповідав за інтернет, firewall і VPN; EcoFlow DELTA 2 тримав сервер і мережу під час відключень;
 Ajax охороняв офіс. Одна панель Home Assistant показувала стан мережі, живлення, охорони й сервера.
 Після тестування проєкти передавались «під ключ» у продакшн на AWS, Azure або GCP (Terraform, Helm, Argo CD).

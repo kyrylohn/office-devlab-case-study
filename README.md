@@ -1,6 +1,6 @@
 # Office dev lab: self-hosted infrastructure case study
 
-<p align="center"><img src="docs/architecture.png" alt="Architecture: a MikroTik router, an EcoFlow DELTA 2 as UPS and an Ajax alarm in the office, all visible in one Home Assistant panel; a Huawei rack server running VMware ESXi with Jira, Confluence, GitLab CE, Nextcloud, a Kubernetes cluster, Portainer, Vault, MinIO, Grafana, Lens access and per-project dev VMs; client production handed over on AWS, Azure or GCP" width="100%"></p>
+<p align="center"><img src="docs/architecture.png" alt="Architecture: a MikroTik router, an EcoFlow DELTA 2 as UPS and an Ajax alarm in the office, all visible in one Home Assistant panel; a Huawei rack server running VMware ESXi with Jira, Confluence, GitLab CE, Nextcloud, a Kubernetes cluster, Portainer, Vault, MinIO, Grafana, Uptime Kuma, Lens access and per-project dev VMs; deploy results, errors and status go to a Discord channel per project; client production handed over on AWS, Azure or GCP" width="100%"></p>
 
 A sanitized write-up of the on-prem infrastructure I built and ran in the office of an outsourcing
 software company with fintech and blockchain clients (Sep 2023 – Jul 2024). I was the only DevOps
@@ -18,6 +18,7 @@ virtualization, team tools, the Kubernetes cluster and dev environments for each
 - A Kubernetes cluster for staging client apps, with per-project access for developers.
 - The office kept working through power outages: the server and network ran on a UPS.
 - Network, power, alarm and server state in one Home Assistant panel.
+- Every project had its own Discord channel with deploy results, errors and service status, so the team saw problems without opening any dashboard.
 
 ## Architecture
 
@@ -48,10 +49,15 @@ virtualization, team tools, the Kubernetes cluster and dev environments for each
 - **HashiCorp Vault** for CI and environment secrets.
 - **MinIO** as S3-compatible storage for build artifacts, backups and test data.
 
-### Access and observability
+### Access, monitoring and alerts
 
 - Developers work with the cluster through **Lens**, with **RBAC** limiting each person to their project's namespaces.
 - **Grafana** dashboards for the cluster and the VMs.
+- **Uptime Kuma** checks that services and per-project dev environments are up.
+- Team communication ran in **Discord**, with a **separate channel for every project**. Notifications came from three sources:
+  - **GitLab CI/CD** jobs posting deploy results: what was deployed, where, and whether it passed or failed;
+  - **GitLab's built-in integrations** for pipeline and merge request events;
+  - **Uptime Kuma** for status changes: a service down and back up.
 - Remote access goes through the MikroTik VPN only.
 
 ### Per-project dev environments
@@ -69,6 +75,7 @@ virtualization, team tools, the Kubernetes cluster and dev environments for each
 - **Old Jira and Confluence.** The Server editions reached end of support. Today I would move to Cloud or a self-hosted alternative.
 - **VMs built by hand from templates.** Terraform for vSphere and Ansible for VM setup would make environments reproducible and reviewable.
 - **Lab and office on one network.** I would put servers, office devices and the alarm and power gear into separate VLANs.
+- **Alerts spread across three sources.** GitLab integrations, CI jobs and Uptime Kuma each posted in their own format. Today I would route alerts through one place (Alertmanager or Grafana alerting) with a shared message format and severity levels.
 - **Backups.** MinIO lived on the same server it backed up. An off-site copy of critical data would close that gap.
 
 ## Repository contents
