@@ -1,0 +1,87 @@
+# Office dev lab: self-hosted infrastructure case study
+
+<p align="center"><img src="docs/architecture.png" alt="Architecture: a MikroTik router, an EcoFlow DELTA 2 as UPS and an Ajax alarm in the office, all visible in one Home Assistant panel; a Huawei rack server running VMware ESXi with Jira, Confluence, GitLab CE, Nextcloud, a Kubernetes cluster, Portainer, Vault, MinIO, Grafana, Lens access and per-project dev VMs; client production handed over on AWS, Azure or GCP" width="100%"></p>
+
+A sanitized write-up of the on-prem infrastructure I built and ran in the office of an outsourcing
+software company with fintech and blockchain clients (Sep 2023 – Jul 2024). I was the only DevOps
+engineer in the company. Many client projects came and went, but this lab was the one project that
+ran for my whole time there: every client project was developed and tested on it before going to production.
+Names, hostnames and addresses are removed.
+
+**My role:** designed and built the lab from bare hardware, then ran it: network, power, security,
+virtualization, team tools, the Kubernetes cluster and dev environments for each client project.
+
+## Results
+
+- One self-hosted platform for the whole development team: tasks, docs, code, CI/CD, files, secrets and storage.
+- A separate set of dev and test VMs for every client project, emulating that client's production.
+- A Kubernetes cluster for staging client apps, with per-project access for developers.
+- The office kept working through power outages: the server and network ran on a UPS.
+- Network, power, alarm and server state in one Home Assistant panel.
+
+## Architecture
+
+### Office: network, power and security
+
+- **MikroTik** is the router and firewall: internet uplink, NAT, and VPN for developers working remotely.
+- An **EcoFlow DELTA 2** power station works as the UPS for the server and network gear, so short and scheduled outages did not stop the team.
+- An **Ajax** alarm with door and motion sensors protects the office and the server.
+- **Home Assistant** brings it together in one panel: internet status from MikroTik, battery level and load from EcoFlow,
+  alarm state from Ajax and server health. One screen answers "is everything OK in the office?".
+
+### Compute: Huawei server with VMware ESXi
+
+- A **Huawei rack server** with **VMware ESXi**. Every service below runs in its own VM.
+- New VMs come from templates, so a new project gets its dev environment quickly.
+
+### Team tools
+
+- **Jira** for tasks and sprints, and **Confluence** for documentation, runbooks and client handover packages.
+  Both were older self-hosted Server editions, but they did the job for task tracking and docs.
+- **GitLab CE**: repositories and CI/CD with pipelines configured per project.
+- **Nextcloud**: shared files for the team.
+
+### Platform services
+
+- **Kubernetes cluster** on VMs: staging for client applications before they moved to cloud production.
+- **Portainer + Docker** for quick test containers that do not need the cluster.
+- **HashiCorp Vault** for CI and environment secrets.
+- **MinIO** as S3-compatible storage for build artifacts, backups and test data.
+
+### Access and observability
+
+- Developers work with the cluster through **Lens**, with **RBAC** limiting each person to their project's namespaces.
+- **Grafana** dashboards for the cluster and the VMs.
+- Remote access goes through the MikroTik VPN only.
+
+### Per-project dev environments
+
+- Every client project gets its own set of **dev and test VMs** that emulate the client's production stack.
+- When development ends, the project is handed over as turnkey production on **AWS, Azure or GCP**
+  (Terraform, Kubernetes, Helm, Argo CD), built from what had been tested in the lab.
+
+## Trade-offs and what I would change
+
+- **One physical server.** ESXi on a single host was cheap and simple, but the server was a single point of failure.
+  I would add a second host (or a small cluster) and keep critical VMs replicated.
+- **A power station as a UPS.** The EcoFlow kept the office running, but it has no network management card, so there was
+  no automatic graceful shutdown of VMs on low battery. I would trigger shutdown from Home Assistant or use a UPS with NUT support.
+- **Old Jira and Confluence.** The Server editions reached end of support. Today I would move to Cloud or a self-hosted alternative.
+- **VMs built by hand from templates.** Terraform for vSphere and Ansible for VM setup would make environments reproducible and reviewable.
+- **Lab and office on one network.** I would put servers, office devices and the alarm and power gear into separate VLANs.
+- **Backups.** MinIO lived on the same server it backed up. An off-site copy of critical data would close that gap.
+
+## Repository contents
+
+| Path | What it is |
+|---|---|
+| `docs/architecture.png` | the diagram above |
+| `docs/architecture.svg` | the same diagram as SVG |
+| `docs/gen.py` | script that generates the SVG (icons from [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons)) |
+| `docs/linkedin.md` | LinkedIn project description (EN/UA) |
+
+No configuration from the real system is published here.
+
+## License
+
+Text and diagram: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Script: MIT.

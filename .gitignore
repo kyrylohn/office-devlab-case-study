@@ -1,0 +1,8 @@
+.env
+*.bak*
+data/
+backups/
+*.jpg
+credentials*
+docs/icons/
+.DS_Store
