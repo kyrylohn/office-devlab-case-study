@@ -141,11 +141,11 @@ for i, (c, l) in enumerate([(ACC["pub"], "network"), (ACC["adm"], "team access")
 
 # Office column
 text(40, 128, "OFFICE", 13, SUB, 700)
-node(40, 150, 260, 96, "mikrotik", "MikroTik", "internet · firewall · NAT", "VPN for remote staff", accent=ACC["pub"])
+node(40, 150, 260, 96, "mikrotik", "MikroTik", "internet · firewall · NAT", "OpenVPN for remote devs", accent=ACC["pub"])
 gnode(40, 262, 260, 96, "battery", "EcoFlow DELTA 2", "UPS for the server", "and network gear", accent=ACC["exp"])
 gnode(40, 374, 260, 96, "shield", "Ajax", "office alarm", "door and motion sensors", accent=ACC["exp"])
-node(40, 486, 260, 96, "home-assistant", "Home Assistant", "one office panel: power,", "network, security, server", accent=ACC["obs"])
-client(40, 640, "laptop", "Developers", "office LAN or VPN", ACC["adm"])
+node(40, 486, 260, 96, "home-assistant", "Home Assistant", "server power on/off (iBMC)", "one menu for office systems", accent=ACC["obs"])
+client(40, 640, "laptop", "Developers", "LAN or OpenVPN", ACC["adm"])
 
 # Server
 box(330, 100, 1230, 700, stroke="#484f58", fill="#0f141a", r=20, sw=2)
@@ -168,7 +168,8 @@ text(c[0], 472, "ACCESS, MONITORING & ALERTS", 12.5, ACC["obs"], 700)
 node(c[0], 484, nw, nh, "kubernetes", "Lens", "cluster access for devs", "RBAC per project", accent=ACC["adm"])
 node(c[1], 484, nw, nh, "grafana", "Grafana", "cluster and VM", "dashboards", accent=ACC["obs"])
 node(c[2], 484, nw, nh, "uptime-kuma", "Uptime Kuma", "uptime checks for", "services and dev stands", accent=ACC["obs"])
-node(c[3], 484, nw, nh, "discord", "Discord", "a channel per project:", "deploys · errors · status", accent=ACC["obs"])
+for i, l in enumerate(["Deploy results from GitLab CI", "and status changes from", "Uptime Kuma go to Discord."]):
+    text(c[3], 512 + i * 22, l, 14, SUB)
 text(c[0], 614, "PER-PROJECT DEV VMs", 12.5, ACC["int"], 700)
 for i, (t, s) in enumerate([("Project A", "dev + test VMs"), ("Project B", "dev + test VMs"),
                             ("Project C", "dev + test VMs"), ("…", "one set per client")]):
@@ -177,11 +178,13 @@ text(c[0], 770, "One long-running project for the whole job: the lab grew with e
 
 # Flows
 arrow("M300 198 H326", ACC["pub"])
-arrow("M260 686 H300 Q312 686 312 674 V222 Q312 210 324 210 H326", ACC["adm"])
+arrow("M260 686 H300 Q312 686 312 674 V266 Q312 254 300 254 H182 Q170 254 170 250", ACC["adm"], "OpenVPN", 312, 626)
+# Home Assistant controls server power through iBMC
+arrow("M300 534 H326", ACC["exp"])
 
 # Alerts to Discord: GitLab CI (deploy results) and Uptime Kuma (status)
-a(f'<path d="M1222 236 H1229 V512 H1234" fill="none" stroke="{ACC["obs"]}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m-{ACC["obs"][1:]})"/>')
-a(f'<path d="M1222 556 H1234" fill="none" stroke="{ACC["obs"]}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m-{ACC["obs"][1:]})"/>')
+a(f'<path d="M1222 236 H1229 V862" fill="none" stroke="{ACC["obs"]}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m-{ACC["obs"][1:]})"/>')
+a(f'<path d="M1222 556 H1229" fill="none" stroke="{ACC["obs"]}" stroke-width="2" stroke-dasharray="5 4"/>')
 
 # Home Assistant reads power, alarm and network state
 a(f'<path d="M40 310 H26 Q18 310 18 322 V522 Q18 534 30 534 H36" fill="none" stroke="{ACC["obs"]}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#m-{ACC["obs"][1:]})"/>')
@@ -190,11 +193,12 @@ a(f'<path d="M40 198 H26 Q18 198 18 210 V322" fill="none" stroke="{ACC["obs"]}" 
 
 # Bottom
 text(40, 850, "BEYOND THE OFFICE", 13, SUB, 700)
-box(40, 868, 1520, 100, stroke=ACC["pub"], fill="#16120b", dash="6 5")
+box(40, 868, 1120, 100, stroke=ACC["pub"], fill="#16120b", dash="6 5")
 glyph(60, 896, "globe", ACC["pub"])
 text(120, 904, "CLIENT PRODUCTION", 12.5, ACC["pub"], 700)
-text(120, 928, "After development, each project was handed over as turnkey production on AWS, Azure or GCP", 14.5, TXT)
-text(120, 950, "(Terraform, Kubernetes, Helm, Argo CD), built from what had been tested in this lab.", 14, SUB)
+text(120, 928, "Each project was handed over as turnkey production on AWS, Azure or GCP", 14.5, TXT)
+text(120, 950, "(Terraform, Kubernetes, Helm, Argo CD), built from what was tested in this lab.", 14, SUB)
+node(1180, 868, 380, 100, "discord", "Discord", "team chat: a channel per project", "deploys · errors · status", accent=ACC["obs"])
 
 text(W - 40, H - 12, "Sanitized: company, hosts and addresses removed", 12, "#6e7681", 400, "end")
 a("</svg>")

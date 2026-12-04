@@ -10,8 +10,8 @@ A Huawei rack server with VMware ESXi hosted Jira, Confluence, GitLab CE (CI/CD 
 a Kubernetes cluster (developer access through Lens with per-project RBAC, Grafana dashboards),
 HashiCorp Vault, MinIO and Portainer, plus a separate set of dev and test VMs for every client project.
 Each project had its own Discord channel with deploy results, errors and status from GitLab CI/CD, GitLab integrations and Uptime Kuma.
-MikroTik handled internet, firewall and VPN; an EcoFlow DELTA 2 kept the server and network running through outages;
-an Ajax alarm protected the office. One Home Assistant panel showed network, power, security and server state.
+MikroTik handled internet, firewall and OpenVPN for remote developers; an EcoFlow DELTA 2 kept the server and network running through outages;
+an Ajax alarm protected the office. Home Assistant powered the server on and off safely through its iBMC and combined the office systems in one menu.
 Tested projects were then handed over as turnkey production on AWS, Azure or GCP (Terraform, Helm, Argo CD).
 Write-up and architecture: github.com/kyrylohn/office-devlab-case-study
 
@@ -21,6 +21,6 @@ Write-up and architecture: github.com/kyrylohn/office-devlab-case-study
 кластер Kubernetes (доступ розробників через Lens з RBAC по проєктах, дашборди Grafana),
 HashiCorp Vault, MinIO і Portainer, а також окремі dev- і test-VM під кожен клієнтський проєкт.
 Для кожного проєкту — окремий канал у Discord з результатами деплоїв, помилками й статусами з GitLab CI/CD, інтеграцій GitLab і Uptime Kuma.
-MikroTik відповідав за інтернет, firewall і VPN; EcoFlow DELTA 2 тримав сервер і мережу під час відключень;
-Ajax охороняв офіс. Одна панель Home Assistant показувала стан мережі, живлення, охорони й сервера.
+MikroTik відповідав за інтернет, firewall і OpenVPN для віддалених розробників; EcoFlow DELTA 2 тримав сервер і мережу під час відключень;
+Ajax охороняв офіс. Home Assistant коректно вмикав і вимикав сервер через iBMC і зводив системи офісу в одне зручне меню.
 Після тестування проєкти передавались «під ключ» у продакшн на AWS, Azure або GCP (Terraform, Helm, Argo CD).
